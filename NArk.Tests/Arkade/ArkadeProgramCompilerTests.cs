@@ -27,7 +27,7 @@ public class ArkadeProgramCompilerTests
         };
 
         var compiled = ArkadeProgramCompiler.Compile(
-            program, ServerArgs(server), new ArkadeProgramKeys { ServerKey = server });
+            program, ServerArgs(server), new ArkadeProgramKeys { OperatorKey = server });
 
         Assert.That(compiled, Has.Count.EqualTo(1));
         var fn = compiled[0];
@@ -62,7 +62,7 @@ public class ArkadeProgramCompilerTests
         };
 
         var compiled = ArkadeProgramCompiler.Compile(
-            program, ServerArgs(server), new ArkadeProgramKeys { ServerKey = server });
+            program, ServerArgs(server), new ArkadeProgramKeys { OperatorKey = server });
 
         var ops = ArkadeScript.Decode(compiled[0].LeafScript);
         Assert.That(ops[0].ToBytes(), Is.EqualTo(Op.GetPushOp(sequence.Value).ToBytes()));
@@ -95,7 +95,7 @@ public class ArkadeProgramCompilerTests
         var compiled = ArkadeProgramCompiler.Compile(
             program,
             ServerArgs(server),
-            new ArkadeProgramKeys { ServerKey = server, EmulatorKey = emulatorXOnly });
+            new ArkadeProgramKeys { OperatorKey = server, EmulatorKey = emulatorXOnly });
 
         var fn = compiled[0];
         Assert.That(fn.ArkadeScriptBytes, Is.Not.Null);
@@ -131,7 +131,7 @@ public class ArkadeProgramCompilerTests
         var compiled = ArkadeProgramCompiler.Compile(
             program,
             ServerArgs(server),
-            new ArkadeProgramKeys { ServerKey = server, EmulatorKey = emulatorXOnly });
+            new ArkadeProgramKeys { OperatorKey = server, EmulatorKey = emulatorXOnly });
 
         var builder = compiled[0].ToScriptBuilder();
 
@@ -161,7 +161,7 @@ public class ArkadeProgramCompilerTests
         };
 
         var compiled = ArkadeProgramCompiler.Compile(
-            program, ServerArgs(server), new ArkadeProgramKeys { ServerKey = server });
+            program, ServerArgs(server), new ArkadeProgramKeys { OperatorKey = server });
 
         var builder = compiled[0].ToScriptBuilder();
         Assert.That(builder, Is.Not.InstanceOf<IArkadeBoundScriptBuilder>());
@@ -185,7 +185,7 @@ public class ArkadeProgramCompilerTests
         };
 
         Assert.Throws<InvalidOperationException>(() => ArkadeProgramCompiler.Compile(
-            program, new Dictionary<string, AsmToken>(), new ArkadeProgramKeys { ServerKey = server }));
+            program, new Dictionary<string, AsmToken>(), new ArkadeProgramKeys { OperatorKey = server }));
     }
 
     [Test]
@@ -217,7 +217,7 @@ public class ArkadeProgramCompilerTests
         var compiled = ArkadeProgramCompiler.Compile(
             program,
             ServerArgs(server, ("hash", AsmToken.FromBytes(hash))),
-            new ArkadeProgramKeys { ServerKey = server });
+            new ArkadeProgramKeys { OperatorKey = server });
 
         var ops = ArkadeScript.Decode(compiled[0].LeafScript);
         Assert.That(ops[0].Code, Is.EqualTo(OpcodeType.OP_HASH160));
@@ -247,7 +247,7 @@ public class ArkadeProgramCompilerTests
         };
 
         Assert.Throws<InvalidOperationException>(() => ArkadeProgramCompiler.Compile(
-            program, new Dictionary<string, AsmToken>(), new ArkadeProgramKeys { ServerKey = server }));
+            program, new Dictionary<string, AsmToken>(), new ArkadeProgramKeys { OperatorKey = server }));
     }
 
     /// <summary>
@@ -277,7 +277,7 @@ public class ArkadeProgramCompilerTests
         };
 
         var compiled = ArkadeProgramCompiler.Compile(
-            program, ServerArgs(server), new ArkadeProgramKeys { ServerKey = server });
+            program, ServerArgs(server), new ArkadeProgramKeys { OperatorKey = server });
 
         // <condition> VERIFY <delay> CSV DROP <server> CHECKSIG — the order is consensus-visible.
         var ops = ArkadeScript.Decode(compiled[0].LeafScript);
@@ -315,9 +315,9 @@ public class ArkadeProgramCompilerTests
         });
 
         Assert.Throws<InvalidOperationException>(() => ArkadeProgramCompiler.Compile(
-            withAsm, ServerArgs(server), new ArkadeProgramKeys { ServerKey = server }));
+            withAsm, ServerArgs(server), new ArkadeProgramKeys { OperatorKey = server }));
         Assert.Throws<InvalidOperationException>(() => ArkadeProgramCompiler.Compile(
-            withCsv, ServerArgs(server), new ArkadeProgramKeys { ServerKey = server }));
+            withCsv, ServerArgs(server), new ArkadeProgramKeys { OperatorKey = server }));
     }
 
     /// <summary>Args map pre-bound with the conventional <c>$server</c> param (plus any extras).</summary>
